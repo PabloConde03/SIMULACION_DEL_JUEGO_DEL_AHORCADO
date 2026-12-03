@@ -1,0 +1,112 @@
+:root {
+    --fondo: #7a7a7a;
+    --texto: #ffffff;
+    --boton: #e0e0e0;
+    --boton-texto: #111111;
+    --error: #ffd7d7;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    background: var(--fondo);
+}
+
+body {
+    color: var(--texto);
+    font-family: "Courier New", Courier, monospace;
+    padding: 16px;
+}
+
+.contenedor {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* ASCII art: se encoge en móvil y, si aun así no cabe, scroll interno (nunca de página) */
+.arte {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    text-align: left;
+    white-space: pre;
+    font-family: inherit;
+    font-size: clamp(0.45rem, 2.1vw, 0.95rem);
+    font-weight: bold;
+    line-height: 1.15;
+    margin: 12px auto;
+}
+
+.info, .saludo, .palabra {
+    margin: 8px 0;
+}
+
+.pista {
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    margin: 12px 0;
+}
+
+.mensaje {
+    font-weight: bold;
+    margin: 4px 0;
+}
+
+.error {
+    background: var(--error);
+    color: #660000;
+    padding: 8px;
+    font-weight: bold;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 16px auto;
+}
+
+.formulario label {
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    max-width: 320px;
+    font: inherit;
+    font-size: 16px; /* evita el zoom automático en iOS */
+    padding: 6px;
+}
+
+button,
+.boton {
+    font: inherit;
+    padding: 6px 16px;
+    border: 1px solid #333;
+    background: var(--boton);
+    color: var(--boton-texto);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.botones,
+.fila {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+form.en-linea {
+    display: inline;
+}
+
+@media (max-width: 480px) {
+    body { padding: 12px; }
+}
