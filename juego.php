@@ -27,7 +27,7 @@ $terminada = $partida['estado'] !== 'jugando';
 $titulo = 'Juego del Ahorcado';
 require __DIR__ . '/vistas/cabecera.php';
 ?>
-<pre class="arte"><?= e(asciiTexto('AHORCADO')) ?></pre>
+<pre class="arte"><?= e(asciiTexto('JUEGO DEL') . "\n\n" . asciiTexto('AHORCADO')) ?></pre>
 
 <p class="info">
     Nivel <?= e(NOMBRES_NIVEL[$partida['nivel']]) ?> ·
