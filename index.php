@@ -54,17 +54,14 @@ require __DIR__ . '/vistas/cabecera.php';
     <select id="nivel" name="nivel">
         <?php foreach (NIVELES as $clave => $vidas): ?>
             <option value="<?= e($clave) ?>"<?= $clave === $nivel ? ' selected' : '' ?>>
-                <?= e(NOMBRES_NIVEL[$clave]) ?> (<?= $vidas ?> vidas)
+                <?= e('Nivel ' . mb_strtolower(NOMBRES_NIVEL[$clave], 'UTF-8')) ?> (<?= $vidas ?> vidas)
             </option>
         <?php endforeach; ?>
     </select>
 
     <div class="botones">
         <button type="submit">Jugar</button>
+        <button type="submit" formaction="despedida.php">Salir</button>
     </div>
-</form>
-
-<form method="post" action="despedida.php" class="botones">
-    <button type="submit">Salir</button>
 </form>
 <?php require __DIR__ . '/vistas/pie.php'; ?>
